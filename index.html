@@ -407,6 +407,56 @@
   }
   .btn-store.big svg{ width: 30px; height: 30px; }
   .btn-store.big .store-text .big{ font-size: 1.3rem; }
+  /* QR codes: only useful when the visitor is on a computer, so they're
+     hidden on touch / small screens where the store badges do the job. */
+  .qr-row{ display:none; margin-top: 56px; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 861px){
+    .qr-row{ display:block; margin-bottom: 30px; }
+  }
+  .qr-lead{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin: 0 0 26px;
+  }
+  .qr-cards{
+    display:flex;
+    justify-content:center;
+    gap: 40px;
+  }
+  .qr-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-decoration:none;
+    transition: transform .25s ease;
+  }
+  .qr-card:hover{ transform: translateY(-3px); }
+  .qr-tile{
+    display:block;
+    padding: 16px;
+    background: #f6efdc;           /* light tile keeps dark-on-light contrast for scanners */
+    border-radius: 18px;
+    box-shadow: var(--shadow-gold);
+    line-height: 0;
+  }
+  .qr-tile img{ display:block; width: 165px; height: 165px; }
+  .qr-label{
+    font-family:'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--gold-bright);
+    margin-top: 18px;
+  }
+  .qr-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+    margin-top: 4px;
+  }
   .download-note{
     margin-top: 22px;
     font-size: 0.8rem;
@@ -591,6 +641,23 @@
           <span class="store-text"><span class="small">Get it on</span><span class="big">Google Play</span></span>
         </a>
       </div>
+
+      <div class="qr-row">
+        <p class="qr-lead">On a computer? Scan with your phone.</p>
+        <div class="qr-cards">
+          <a class="qr-card" href="https://apps.apple.com/app/id6785948373" target="_blank" rel="noopener">
+            <span class="qr-tile"><img src="assets/qr-app-store.svg" width="165" height="165" alt="QR code: download Ocean P3 on the App Store"></span>
+            <span class="qr-label">iPhone</span>
+            <span class="qr-sub">App Store</span>
+          </a>
+          <a class="qr-card" href="https://play.google.com/store/apps/details?id=com.oceanp3.app" target="_blank" rel="noopener">
+            <span class="qr-tile"><img src="assets/qr-google-play.svg" width="165" height="165" alt="QR code: get Ocean P3 on Google Play"></span>
+            <span class="qr-label">Android</span>
+            <span class="qr-sub">Google Play</span>
+          </a>
+        </div>
+      </div>
+
       <p class="download-note">Subscribe now and enjoy 7 days free, then just $7.99/month</p>
     </div>
   </section>
